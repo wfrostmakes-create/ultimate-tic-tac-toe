@@ -1,10 +1,14 @@
+from colorama import Fore, Back, Style
+
 boardM = {'A1':' ', 'B1':' ', 'C1':' ',
          'A2':' ', 'B2':' ', 'C2':' ',
          'A3':' ', 'B3':' ', 'C3':' '}
-
-board = {'A1':' ', 'B1':' ', 'C1':' ',
-         'A2':' ', 'B2':' ', 'C2':' ',
-         'A3':' ', 'B3':' ', 'C3':' '}
+def set_smallBoard():
+    global board
+    board = {'A1':' ', 'B1':' ', 'C1':' ',
+            'A2':' ', 'B2':' ', 'C2':' ',
+            'A3':' ', 'B3':' ', 'C3':' '}
+set_smallBoard()
 
 def printBoard(data):
     for pos in data:
@@ -48,7 +52,7 @@ def check_draw(board):
     return True
 #Stops when a win is detected
 def smallBoard():
-
+    print("win the small board to win the square")
     while 1==1:
         printBoard(board)
         #Xmove
@@ -74,11 +78,13 @@ def smallBoard():
         if wincheck(board):
                 printBoard(board)
                 print('Game Over, X wins')
+                set_smallBoard()
                 return "X"
                 break
         if check_draw(board):
             printBoard(board)
             print('Draw')
+            set_smallBoard()
             return 'D'
             break
 
@@ -103,18 +109,27 @@ def smallBoard():
         if wincheck(board):
             printBoard(board)
             print('Game Over, O wins')
+            set_smallBoard()
             return "O"
             break
         if check_draw(board):
             printBoard(board)
             print('Draw')
+            set_smallBoard()
             return 'D'
             break
-
+def setup():
+    print(Fore.MAGENTA, end="")
+    print('Welcome to Tic Tac Toe!')
+    print('Player X goes first')
+    print("enter your moves in the format 'A1', 'B2', etc.")
+    print("Good luck!")
+    print(Style.RESET_ALL, end="")
 
 def run():
-
+    setup()
     while 1==1:
+        print(Fore.BLUE, end="")
         printBoard(board)
         #Xmove
     
@@ -123,26 +138,36 @@ def run():
         while 1==1: 
             print('Player X choose your coordinate: ')
             Xmove = input()
-            if Xmove not in board:
+            if Xmove not in boardM:
                 print('Invalid move')
                 continue
-            if board[Xmove] == 'O' or board[Xmove] == 'X':
+            if boardM[Xmove] == 'O' or boardM[Xmove] == 'X':
                 print('Invalid move')
                 continue
         
 
-            board[Xmove] = 'X'
+           
+            while 1==1:
+                SMALLBOARD = smallBoard()
+                if SMALLBOARD == "X":
+                    boardM[Xmove] = 'X'
+                    break
+                elif SMALLBOARD == "O": 
+                    boardM[Xmove] = 'O'
+                    break
+                
+
             break
 
 
-        printBoard(board)
-        if wincheck(board):
-                printBoard(board)
+        printBoard(boardM)
+        if wincheck(boardM):
+                printBoard(boardM)
                 print('Game Over, X wins')
                 return "X"
                 break
-        if check_draw(board):
-            printBoard(board)
+        if check_draw(boardM):
+            printBoard(boardM)
             print('Draw')
             return 'D'
             break
@@ -153,27 +178,27 @@ def run():
             print('Player O choose your coordinate: ')
             Omove = input()
 
-            if Omove not in board:
+            if Omove not in boardM:
                 print('Invalid move')
                 continue
-            if board[Omove] == 'X' or board[Omove] == 'O':
+            if boardM[Omove] == 'X' or boardM[Omove] == 'O':
                 print('Invalid move')
                 continue
             
             
-            board[Omove] = 'O'
+            boardM[Omove] = 'O'
             break
 
 
-        if wincheck(board):
-            printBoard(board)
+        if wincheck(boardM):
+            printBoard(boardM)
             print('Game Over, O wins')
             return "O"
             break
-        if check_draw(board):
-            printBoard(board)
+        if check_draw(boardM):
+            printBoard(boardM)
             print('Draw')
             return 'D'
             break
 
-
+run()
