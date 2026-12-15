@@ -1,5 +1,23 @@
 from colorama import Fore, Back, Style
 
+import os
+def clear_screen():
+    os.system('cls' if os.name == 'nt' else 'clear')
+def setup():
+    print(Fore.MAGENTA, end="")
+    print('Welcome to Tic Tac Toe!')
+    print('Player X goes first')
+    print("enter your moves in the format 'A1', 'B2', etc.")
+    print("Good luck!")
+    print(Style.RESET_ALL, end="")
+def info():
+    print(Fore.MAGENTA, end="")
+
+    print("enter your moves in the format 'A1', 'B2', etc.")
+    print(Style.RESET_ALL, end="")  
+def clear_info():
+    clear_screen()
+    info()
 boardM = {'A1':' ', 'B1':' ', 'C1':' ',
          'A2':' ', 'B2':' ', 'C2':' ',
          'A3':' ', 'B3':' ', 'C3':' '}
@@ -52,6 +70,7 @@ def check_draw(board):
     return True
 #Stops when a win is detected
 def smallBoard():
+    print(Fore.YELLOW, end="")
     print("win the small board to win the square")
     while 1==1:
         printBoard(board)
@@ -79,12 +98,14 @@ def smallBoard():
                 printBoard(board)
                 print('Game Over, X wins')
                 set_smallBoard()
+                print(Fore.BLUE, end="")
                 return "X"
                 break
         if check_draw(board):
             printBoard(board)
             print('Draw')
             set_smallBoard()
+            print(Fore.BLUE, end="")
             return 'D'
             break
 
@@ -110,21 +131,16 @@ def smallBoard():
             printBoard(board)
             print('Game Over, O wins')
             set_smallBoard()
+            print(Fore.BLUE, end="")
             return "O"
             break
         if check_draw(board):
             printBoard(board)
             print('Draw')
             set_smallBoard()
+            print(Fore.BLUE, end="")
             return 'D'
             break
-def setup():
-    print(Fore.MAGENTA, end="")
-    print('Welcome to Tic Tac Toe!')
-    print('Player X goes first')
-    print("enter your moves in the format 'A1', 'B2', etc.")
-    print("Good luck!")
-    print(Style.RESET_ALL, end="")
 
 def run():
     setup()
