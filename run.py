@@ -49,18 +49,22 @@ def printBoard(data):
 def wincheck(board):
     # rows
     for row in ['1', '2', '3']:
-        if board['A' + row] == board['B' + row] == board['C' + row] != ' ':
+        value = board['A' + row]
+        if value in ('X', 'O') and value == board['B' + row] == board['C' + row]:
             return True
 
     # columns
     for col in ['A', 'B', 'C']:
-        if board[col + '1'] == board[col + '2'] == board[col + '3'] != ' ':
+        value = board[col + '1']
+        if value in ('X', 'O') and value == board[col + '2'] == board[col + '3']:
             return True
 
     # diagonals
-    if board['A1'] == board['B2'] == board['C3'] != ' ':
+    value = board['A1']
+    if value in ('X', 'O') and value == board['B2'] == board['C3']:
         return True
-    if board['A3'] == board['B2'] == board['C1'] != ' ':
+    value = board['A3']
+    if value in ('X', 'O') and value == board['B2'] == board['C1']:
         return True
 
     return False
@@ -70,14 +74,16 @@ def check_draw(board):
     return True
 #Stops when a win is detected
 def smallBoard():
+    clear_info()
     print(Fore.YELLOW, end="")
     print("win the small board to win the square")
     while 1==1:
+        
         printBoard(board)
         #Xmove
     
         #if player move is not in board, don't make the move
-    
+        
         while 1==1: 
             print('Player X choose your coordinate: ')
             Xmove = input()
@@ -95,6 +101,7 @@ def smallBoard():
 
         printBoard(board)
         if wincheck(board):
+                clear_screen()
                 printBoard(board)
                 print('Game Over, X wins')
                 set_smallBoard()
@@ -102,6 +109,7 @@ def smallBoard():
                 return "X"
                 break
         if check_draw(board):
+            clear_screen()
             printBoard(board)
             print('Draw')
             set_smallBoard()
@@ -110,7 +118,9 @@ def smallBoard():
             break
 
     #Omove
-
+        clear_info()
+        print(Fore.YELLOW, end="")
+        printBoard(board)
         while 1==1:
             print('Player O choose your coordinate: ')
             Omove = input()
@@ -128,6 +138,8 @@ def smallBoard():
 
 
         if wincheck(board):
+            
+            clear_screen()
             printBoard(board)
             print('Game Over, O wins')
             set_smallBoard()
@@ -135,18 +147,22 @@ def smallBoard():
             return "O"
             break
         if check_draw(board):
+            clear_screen()
             printBoard(board)
             print('Draw')
             set_smallBoard()
             print(Fore.BLUE, end="")
             return 'D'
             break
+        clear_info()
+        print(Fore.YELLOW, end="")
 
 def run():
     setup()
     while 1==1:
+        
         print(Fore.BLUE, end="")
-        printBoard(board)
+        printBoard(boardM)
         #Xmove
     
         #if player move is not in board, don't make the move
@@ -157,7 +173,7 @@ def run():
             if Xmove not in boardM:
                 print('Invalid move')
                 continue
-            if boardM[Xmove] == 'O' or boardM[Xmove] == 'X':
+            if boardM[Xmove] != ' ':
                 print('Invalid move')
                 continue
         
@@ -170,6 +186,9 @@ def run():
                     break
                 elif SMALLBOARD == "O": 
                     boardM[Xmove] = 'O'
+                    break
+                elif SMALLBOARD == "D":
+                    boardM[Xmove] = 'D'
                     break
                 
 
@@ -187,8 +206,12 @@ def run():
             print('Draw')
             return 'D'
             break
-
-    #Omove
+    
+    
+        clear_info()
+        print(Fore.BLUE, end="")
+        printBoard(boardM)
+        #Omove
 
         while 1==1:
             print('Player O choose your coordinate: ')
@@ -197,12 +220,21 @@ def run():
             if Omove not in boardM:
                 print('Invalid move')
                 continue
-            if boardM[Omove] == 'X' or boardM[Omove] == 'O':
+            if boardM[Omove] != ' ':
                 print('Invalid move')
                 continue
-            
-            
-            boardM[Omove] = 'O'
+
+            while 1 == 1:
+                SMALLBOARD = smallBoard()
+                if SMALLBOARD == "X":
+                    boardM[Omove] = 'X'
+                    break
+                elif SMALLBOARD == "O":
+                    boardM[Omove] = 'O'
+                    break
+                elif SMALLBOARD == "D":
+                    boardM[Omove] = 'D'
+                    break
             break
 
 
@@ -216,5 +248,17 @@ def run():
             print('Draw')
             return 'D'
             break
-
+        clear_info()
+        print(Fore.BLUE, end="")
 run()
+if run() == "X":
+    print(Fore.MAGENTA, end="")
+    print("Player X wins the game!")
+elif run() == "O":
+    print(Fore.MAGENTA, end="")
+    print("Player O wins the game!")
+elif run() == "D":
+    print(Fore.MAGENTA, end="")
+    print("The game is a draw!")
+    if input("Do you want to play again? (y/n)") == "y":
+        run()
