@@ -250,15 +250,16 @@ def run():
             break
         clear_info()
         print(Fore.BLUE, end="")
-run()
-if run() == "X":
-    print(Fore.MAGENTA, end="")
+
+
+outcome = run()
+clear_screen()
+if outcome == "X":
+    print(Fore.GREEN, end="")
     print("Player X wins the game!")
-elif run() == "O":
-    print(Fore.MAGENTA, end="")
+elif outcome == "O":
+    print(Fore.GREEN, end="")
     print("Player O wins the game!")
-elif run() == "D":
-    print(Fore.MAGENTA, end="")
-    print("The game is a draw!")
-    if input("Do you want to play again? (y/n)") == "y":
-        run()
+elif outcome == "D":
+    print(Fore.YELLOW, end="")
+    print("The game ended in a draw!")
