@@ -7,6 +7,7 @@ def setup():
     print(Fore.MAGENTA, end="")
     print('Welcome to Tic Tac Toe!')
     print('Player X goes first')
+    print('you play a game to win each square')
     print("enter your moves in the format 'A1', 'B2', etc.")
     print("Good luck!")
     print(Style.RESET_ALL, end="")
